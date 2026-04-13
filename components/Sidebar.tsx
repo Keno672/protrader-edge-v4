@@ -1,50 +1,71 @@
-import Link from "next/link";
+'use client';
 
-const publicLinks = [
-  ["/", "Home"],
-  ["/signals", "Signals"],
-  ["/markets", "Markets"],
-  ["/learn", "Learn"],
-  ["/account", "Account"],
-  ["/pricing", "Pricing"]
-] as const;
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
-const adminLinks = [
-  ["/admin", "Edge Desk"],
-  ["/admin/uploads", "Uploads"],
-  ["/admin/signals", "Signals"],
-  ["/admin/news", "News"],
-  ["/admin/performance", "Performance"],
-  ["/admin/members", "Members"]
-] as const;
+type NavItem = { href: string; label: string };
 
-export function Sidebar() {
+const publicNav: NavItem[] = [
+  { href: '/', label: 'Home' },
+  { href: '/signals', label: 'Signals' },
+  { href: '/markets', label: 'Markets' },
+  { href: '/learn', label: 'Learn' },
+  { href: '/account', label: 'Account' },
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/login', label: 'Login' },
+  { href: '/payments', label: 'Payments' },
+];
+
+const adminNav: NavItem[] = [
+  { href: '/admin', label: 'Edge Desk' },
+  { href: '/admin/uploads', label: 'Uploads' },
+  { href: '/admin/signals', label: 'Signals' },
+  { href: '/admin/news', label: 'News' },
+  { href: '/admin/performance', label: 'Performance' },
+  { href: '/admin/members', label: 'Members' },
+];
+
+function NavSection({ title, items }: { title?: string; items: NavItem[] }) {
+  const pathname = usePathname();
+  return (
+    <div className="nav-section">
+      {title ? <div className="nav-title">{title}</div> : null}
+      {items.map((item) => {
+        const active = pathname === item.href;
+        return (
+          <Link key={item.href} href={item.href} className={`nav-link ${active ? 'active' : ''}`}>
+            {item.label}
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+
+export default function Sidebar() {
+  const pathname = usePathname();
+  const isAdmin = pathname.startsWith('/admin');
+
   return (
     <aside className="sidebar">
-      <div className="brand">
-        <div className="brandMark">P</div>
+      <div className="brand-card">
+        <div className="brand-badge">P</div>
         <div>
-          <h1>ProTrader Edge</h1>
-          <p>Signals, Structure, and Market Intelligence</p>
+          <div className="brand-name">ProTrader Edge</div>
+          <div className="brand-sub">Signals, Structure, and Market Intelligence</div>
         </div>
       </div>
 
-      <div className="navGroup">
-        {publicLinks.map(([href, label]) => (
-          <Link key={href} href={href} className="navItem">
-            {label}
-          </Link>
-        ))}
-      </div>
+      {!isAdmin && <NavSection items={publicNav} />}
 
-      <div className="navGroup" style={{ marginTop: 22 }}>
-        <div className="small muted" style={{ padding: "0 4px" }}>Admin</div>
-        {adminLinks.map(([href, label]) => (
-          <Link key={href} href={href} className="navItem">
-            {label}
-          </Link>
-        ))}
-      </div>
+      {isAdmin && (
+        <>
+          <NavSection title="Admin" items={adminNav} />
+          <div className="sidebar-note">
+            Admin routes are intended to be protected by authentication and role-based access in the next step.
+          </div>
+        </>
+      )}
     </aside>
   );
 }

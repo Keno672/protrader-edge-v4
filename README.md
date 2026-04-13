@@ -24,3 +24,12 @@ Starter project pack for the next version of **ProTrader Edge**.
 5. Run `supabase/schema.sql`
 6. Replace mock data in `lib/data.ts` with database queries
 7. Add auth and role-based route protection
+
+
+## v4.1 additions
+
+- Public-only sidebar for public routes
+- Admin-only sidebar for admin routes
+- Starter login page at `/login`
+- Starter payments page at `/payments`
+- Fiat + crypto payment ideas and flow
