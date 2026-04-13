@@ -1,13 +1,22 @@
-export function PageHeader({ title, description }: { title: string; description: string }) {
+type PageHeaderProps = {
+  title: string;
+  description: string;
+  tags?: string[];
+};
+
+export default function PageHeader({ title, description, tags = [] }: PageHeaderProps) {
   return (
-    <div className="topbar">
-      <div className="title">
-        <h2>{title}</h2>
+    <div className="page-header">
+      <div>
+        <h1>{title}</h1>
         <p>{description}</p>
       </div>
-      <div className="ctaRow">
-        <span className="pill">Mobile-first</span>
-        <span className="pill">Role-based access ready</span>
+      <div className="header-tags">
+        {tags.map((tag) => (
+          <span key={tag} className="header-tag">
+            {tag}
+          </span>
+        ))}
       </div>
     </div>
   );

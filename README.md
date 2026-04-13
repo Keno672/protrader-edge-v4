@@ -33,3 +33,10 @@ Starter project pack for the next version of **ProTrader Edge**.
 - Starter login page at `/login`
 - Starter payments page at `/payments`
 - Fiat + crypto payment ideas and flow
+
+
+## v4.1 fixed
+
+- Fixed `PageHeader` to use a default export
+- Fixed `Sidebar` import in `app/layout.tsx`
+- Ready for clean redeploy on Vercel
